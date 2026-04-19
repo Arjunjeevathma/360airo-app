@@ -1,0 +1,50 @@
+// Version: 1.0.0
+type CampaignId__756345304 = Nat;
+type CampaignStatus__481626564 = {#active; #completed; #paused; #scheduled};
+type Campaign__444630668 =
+  {
+    bookingCount : Nat;
+    channelType : ChannelType__141574082;
+    clickCount : Nat;
+    createdAt : Timestamp__301639476;
+    id : CampaignId__756345304;
+    name : Text;
+    openCount : Nat;
+    replyCount : Nat;
+    sendCount : Nat;
+    status : CampaignStatus__481626564
+  };
+type ChannelType__141574082 = {#calls; #email; #linkedin; #sms; #whatsapp};
+type ConversationId__966455625 = Nat;
+type Conversation__814507392 =
+  {
+    channel : InboxChannel__1049357480;
+    contactName : Text;
+    id : ConversationId__966455625;
+    isRead : Bool;
+    messagePreview : Text;
+    thread : [Message__33273803];
+    timestamp : Timestamp__301639476
+  };
+type InboxChannel__1049357480 = {#email; #linkedin; #whatsapp};
+type Message__33273803 =
+  {content : Text; sender : Text; timestamp : Timestamp__301639476};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+actor {
+  stable campaigns :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Campaign__444630668]];
+      var elementIndex : Nat__490723111
+    };
+  stable conversations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Conversation__814507392]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextCampaignId : Nat;
+  stable var nextConvoId : Nat
+};

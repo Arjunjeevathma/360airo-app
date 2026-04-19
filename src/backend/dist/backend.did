@@ -1,0 +1,81 @@
+type Timestamp = int;
+type Message = 
+ record {
+   content: text;
+   sender: text;
+   timestamp: Timestamp;
+ };
+type InboxChannel = 
+ variant {
+   email;
+   linkedin;
+   whatsapp;
+ };
+type DashboardStats = 
+ record {
+   deliverabilityPercent: float64;
+   meetingBookings: nat;
+   totalOpened: nat;
+   totalReplied: nat;
+   totalSent: nat;
+ };
+type DailyEngagement = 
+ record {
+   date: text;
+   openCount: nat;
+   replyCount: nat;
+ };
+type ConversationId = nat;
+type Conversation = 
+ record {
+   channel: InboxChannel;
+   contactName: text;
+   id: ConversationId;
+   isRead: bool;
+   messagePreview: text;
+   thread: vec Message;
+   timestamp: Timestamp;
+ };
+type ChannelType = 
+ variant {
+   calls;
+   email;
+   linkedin;
+   sms;
+   whatsapp;
+ };
+type CampaignStatus = 
+ variant {
+   active;
+   completed;
+   paused;
+   scheduled;
+ };
+type CampaignId = nat;
+type Campaign = 
+ record {
+   bookingCount: nat;
+   channelType: ChannelType;
+   clickCount: nat;
+   createdAt: Timestamp;
+   id: CampaignId;
+   name: text;
+   openCount: nat;
+   replyCount: nat;
+   sendCount: nat;
+   status: CampaignStatus;
+ };
+service : {
+  createCampaign: (name: text, status: CampaignStatus, channelType:
+   ChannelType) -> (Campaign);
+  getAnalytics: () -> (DashboardStats) query;
+  getCampaignById: (id: CampaignId) -> (opt Campaign) query;
+  getCampaigns: () -> (vec Campaign) query;
+  getCampaignsByStatus: (status: CampaignStatus) -> (vec Campaign) query;
+  getConversationById: (id: ConversationId) -> (opt Conversation) query;
+  getConversations: () -> (vec Conversation) query;
+  getEngagementTrend: () -> (vec DailyEngagement) query;
+  markAsRead: (id: ConversationId) -> (bool);
+  sendReply: (id: ConversationId, sender: text, content: text) -> (bool);
+  updateCampaignStatus: (id: CampaignId, status: CampaignStatus) -> (bool);
+}

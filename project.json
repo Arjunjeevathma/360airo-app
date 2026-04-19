@@ -1,0 +1,27 @@
+{
+  "overview": "360Airo is a high-density AI Sales & Outreach Command Center built for professional sales teams. It features an Obsidian Glass dark UI with real-time metrics, a visual node-canvas campaign builder, sentiment-tagged inbox, and an AI strategy panel — all in a Linear-style, minimalist cockpit aesthetic.",
+  "features": [
+    "Obsidian Glass dark theme with glassmorphism card surfaces",
+    "Categorized sidebar with ⌘K command palette search",
+    "Pro Max dashboard with 5-metric strip and 7-day sparklines",
+    "AI Strategy panel with ghost states for zero-data guidance",
+    "Activity heatmap showing best outreach times by day/hour",
+    "Visual node-canvas campaign builder with glowing flow connectors",
+    "Sentiment-tagged inbox (Positive / Negative / Curious badges)",
+    "High-density tables with skeleton loaders and pulsing live indicators",
+    "Pipeline, Lead Enrichment, Email Accounts, and Warmup pages"
+  ],
+  "category": "sales-crm",
+  "tags": [
+    "sales",
+    "outreach",
+    "crm",
+    "dashboard",
+    "dark-mode",
+    "ai",
+    "campaigns",
+    "inbox",
+    "saas"
+  ],
+  "last_updated": "2026-04-19T12:58:16.057Z"
+}
